@@ -42,4 +42,188 @@
   <div id="guai-map"></div>
   <div id="guai-edit"><b>Mode réglage</b> — glissez les points noirs sur le bon bâtiment, puis copiez ce texte et envoyez-le (ou remplacez le bloc <code>P</code> dans le code).<textarea id="g-out" readonly></textarea></div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+var IC={"football":"iVBORw0KGgoAAAANSUhEUgAAADgAAAA4BAMAAABaqCYtAAAAGFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABWNxwqAAAACHRSTlMAEDBQcJCw0BhqYgkAAAMpSURBVHjabZXPbxtVEMc/+94aVQpt12lTekCwJnLKD7VaY8INKaCkcOjBWEkuIDU/Wp+40P4d7R2oHLgg0TRpqTilkpsLEoRQVlEO1KRkkQKqUmJvIoEqp37L4b23Wbf4NG8+njezM7PflWR+Tv9JHmfPB+bgYMk5Grd+vvcsFKPvAaD2uvOR8UnLaiVtfLOwf+6fh9p2LfO10QlZac8Qaq++/KxhSR347eqEl4HFEXN7MwJ49NXsAZQzhqk585/cSAqHbclNa0RjFsqKzrexnE+hrBg4vAAkP31+7c6AhTFvaSjOrUbJxmcLm3TXKga2cQMQkFtN4uvXIoC75RRSBQGVW87pX7TvUc48bx5cEIg3kF37KLfGCwBiGkSAIPc7smUL2Txeu+DD2b46vItkeD0ubplO847v9Je9wx988cD1DzUEZyICOyMnAJzh6o8RS7H0hPMivBTbAXomNai64wvZQhy2KY9ldmQ79IWMDoqllF2PxYLwIwZ3sykBxwNQeeGFcmqgNyV4AIkQPkVE5amUOtIRR8QUlHtS2sg9cXQI0C21KdO5iXwFYAY4Nun1ROK4uoicvzdWUnFPQeneOpP9raXGiUsGFnog+aV7MduhyfqcH4HrC9PW+40YWNCH/S8vAKOJsOumvcsA3SvN9WnckcRGmqHdAZL5OJk/FYySyOM+QGIuTLYCVpYhWZstoIQOSefSjJs3AbbXQIm2jrBQRYvaCKFtoEp79rIpwodNoS/cTGXgCCkMhYozxYKj0nknkUiiTL/ASVLYxSUMVtu7VS/uhQJ2cNlQN8CduWqc7RTeRfBkF1g5YVr+irmhHxUi4NsA1Nw4gPP2VFHDgH0QsFEFmuvTICeryEsAAyPcBAnqha3H8OvEzvMXC0Df3w+Rn3w39LWWt2btB1BbH5UPAfBaQ9T++Gs70oLR+dcDmnt2tWdrndsfL1sdmrsMJKFtRLFTH7uRilTn+w8B+x7SqZ96PTzQvqWhIAMXB87XM8KorrxfSiez/+en1+OsGKv7Eyf7XtX27pu3w6dkXI7b12gnlfHsB6BcAFoPGv/3ddATjjPn/wCcFRKYqwBteAAAAABJRU5ErkJggg==","basket":"iVBORw0KGgoAAAANSUhEUgAAADgAAAA4BAMAAABaqCYtAAAAGFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABWNxwqAAAACHRSTlMAEDBQcJCw0BhqYgkAAAMRSURBVHjaZZVNbxw1GMd/9sxWBVrWm5deUOlkN6mKBGUXtYUTpJs2CE4NonAkUMEHQOm3gA9QVN7EiQqSlAMSUGhabsmGjMoBlKSbKXBA0N245cZmxhzs8cyWudjyz8/jvz1/Pxb4b6Rer5l+t6v9iPCdEzOKa2egv3Y9HwtyNvvyfvirc4yHJqu/uEHp2tnTACfWAU6+NRz57Et26tbkfmD04K8lOJ7PPdA5BvBY70+fVlzIJTR+sgrOF2seVV5f6tq5HMr5jRzKw3aXg0oOpwaff5jTZgzA+m/zFoq5fRe23ndwwsIb01MWVhRTCwNHR/oA6T8qmAYJbWDs4iMfWSUZQDoGbZCIaYDg7c0VAPkoQD+CECShE//utxrgcQ0kEcgmkoaTcuj4EkCUOMhpJM18F69u6RzeUcAoUngYPr8MjCRg7gMESsrCCu1tQPTB2AOOZFDAygENIvP+iMJaAYm+OLJj0g9ENdMKmBDPnbPAdNe7GoTaFVWNaJyJGITub21/v0PjmRsLonrpRZW91+peOtsWYQSwfS0ZPduI0ps1oKYQr5m1xeSNUIFZW5SzbUBmgNKKI4hT9cs3Q0V2JT45472A0lDVirGFz0LMlVuvt0qSlYYoaUI4L/nm53daZf9bCCDCf3+86FNmAkDbMwSkOF8sZySgANm3sNIslktHhhxqpC5p2cgniqc0wBCMmy6tdWhWhunvfvn6BmBkUsC7404sBD0gK8Olc74bHAR2nWiAvT8ie0QAL8SwIzMPO5Mlba0ViGXq5Xxls2oFEN7FJNLEDm6NW61WfnBYp0gczK7OUYrk6biH5LYLrERDsJVcR7JnAz9+hSEYHI+RmBWAzX0ukHsWhk+ChB+A7GpebOxVABZBwkCXA42rhnsxSDDLpJ++6d3gLk/HVZNN1g6pB2C2DIRA9snDPpC+zb/qK9jmqcJHSRNgb9nD7MvixO9EgLlcqrd/L3kD3lLAalIuxqt56U4DYHVpuIzfvv+EzdFrmu++fvABYHJmAujJfmfjf68DiPpEzex2d4qR/wDtif7iu2zXcwAAAABJRU5ErkJggg==","volley":"iVBORw0KGgoAAAANSUhEUgAAADgAAAA4BAMAAABaqCYtAAAAGFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABWNxwqAAAACHRSTlMAEDBQcJCw0BhqYgkAAAO+SURBVHjadZXPbxtFFIC/mZ1UnMis+wOpIDGx0wCqhNYh5ERVN2kOlTg4NO0BiUMhEXf+DfgP0jY9IIQCiXtENEn3StLELkhFtLE94oTkOBkqpFLineFgO3WoeJed3W+lnffevG8jBiI+q/l74F68WBXGR+Lg2tvVl2E0V+ytdtds/1n/uvCOvz/SubnzZ3x2vO6OwWjBPLnZSRabB/Vf/8kXG24Aiutvb37zfP7pD8CzxtPzyQYAEoCxZHMVpSsAhM2K+vQFjG74VSgc9jeyWRtLjuAMHSCp9xKIh7/jKoACVIkNEMm3gBzPj8C+NUmtCye8qEEULGJiWgPEcLULZXn9ogPpXTRXxO80IVcwQ8aiQGW/XABif2pe+/VtB7A2cbV0BwVTe0kDiKN5/WSlV5uwFX0IElm6byyg5fCPt9xR0beVQRL5h9oCOixvDLSr4xIkhY7QDuC36mBvQzqOJGmI4AAcx6KqkMLUCADo4zCTRkptuw13RzDO5WPIMEp6p7owPjotQh/sP6jWjMr53vtOAIxeNgBxXCg+uqJi3/vkgQR5eYpQbw59sFSYGjshlQkgtAMvOHnNhAfblhMX6vXtmaSjtCN0oRyd0+3vm0AWGdteNq9KfUBwBvBiXm992QTIbAL+jpAagjVAsGFzpbe52jiw3z0mdgSg1lntZ9qUQEASg40AdqKj6uxFGoKQ5KAdaSCTSX9GjDBAkEjIRAJk9hIAJ2c+X8CAQDmtna9NpUD6CZCbmIIgDIigHElK+i7AbpQ8nJjWtNcPXrsCcVA2SVJaspRCx06/VWTvrz92eCZAeOn8KcjsNEDldLG9/JUDDgToIJteaagMGSAOW4s7aAdBQNKQXqRlaLmPQJYfrziEsb18rMyi5ij4ypmEc8MVQOJABCJtZXCvqxI8ttdys4cOiLyDGCJvZahdTKchrEQLw7cB8hmgA8UMSVWtDZWgdTduWYBkHzD7olRHshe9kc6AMP42gEyqgLFKp0gyO3sv+oLJZNMBqFADaex7HYuE9FS2dOb6bOsuAFMdB1H4ubwLEp5E5cduPLsFgCqtA4XOaVJQkKUXnmm/2B2VCZ8CpcaNQ9u1yVp0yS93y6LKLUC9+Uiv9FTTSVmudUs255eAUWYPa30P3WOuO0WTyZYDWRbh1pGkstvqM4Cx2b0KcE7zk30hxrY6nzx6Pvlx9rUDOf9Ka2lQxvJ64n832aJFFC6bvZvumKnlzCXYrYo4P0KfDTj+/a7Z8GsbL/8AyOXzmtDY/o84/i/+BW1EhE/xvbSOAAAAAElFTkSuQmCC","handball":"iVBORw0KGgoAAAANSUhEUgAAADgAAAA4BAMAAABaqCYtAAAAGFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABWNxwqAAAACHRSTlMAEDBQcJCw0BhqYgkAAAMFSURBVHjajZXPbxtFFMc/+9ZRjQTtrhuqSJHIuql7aBHaxiEH4OD0xz1VqiKBOKD0zCWIv6ISZ0TjcuBEIe45RI25cGiCvCdADkmmEQeUhvU0F1Bsz3DYH3HsgpjLvtnPzM578973LfzHcAbsUtmnE++9DJ6vXgewu1utEVhZ9FLLbq6mlps+5z48k61zJqdap+DlD8x+tnN7/+obrQE4ttz78vcwhY9+dGdf/RWgACBL/fv6THaktmv+XKQAAZibeqQxOcR+c7RECt2F5xE5NICpj4UpfNvUOQ05UIsJlIVtPRCxAFAfC6AAr5sGQIWtPUAWa03gWN3+nALMdzUgtw++Ta7xZhOg8QkIEm4AVM6ll7ZeqCU3ECJJpMjHByqBveYtH5hnngIzhE0pV2wjS8F67bNOR4cb71EgbL1196JHthF62iuVsE9qiARb7owHcZ5YSTLwmhOKa54BUB7Kv3NWBSJGBmIfsMKoLGVTGqqXZE6gfPHiYGinn66JRTydQCcrBILsaEcC9S9QjCPeC+/UO5wMWke8zJMslvFskecIR+nkclJg48vZ5xeQzHPrvB8C45/mXldwZ68lZvurd6/8+cf4vWLGnnY9wSiAfuPw/tHd2Xu5z93VuhXdrgNsag4fyJ2c2RWMFc1xBL3HwGH9RH1thVhRPt9BUj67Oes/BN+K9uk2u9GQpjcB38iewEZa0DaHCgg6YgSMDHcDBYQt6UswCo0G11NiVA3rekMQcI0SmtMYHYzCmT7CbgGiIRiDU9tB6Dk1VHnEn4LXRDDN6+gL8wDTGYyg2lO4sH9j583ypbO/UFi2WeYnXiy1I1wwsxeqMDn17KNzX0QXi2B+eGf6SnHlb1zg8AbA+asTa1H883GZ9WqRV55vJH0orhYBiu0G/LWjnMkJsF/rpJZNqr4kKb89DiARnaTJGyjOa4B5mKvAPhjUQQis6ROJ9FZOoATwtDmon+161iRLt2B7dagZX7rjEWucMvb7JyNtXG7OeID9aUu97Afg+z6dWPP/xj8I2wrPIKri8gAAAABJRU5ErkJggg==","rugby":"iVBORw0KGgoAAAANSUhEUgAAADgAAAA4BAMAAABaqCYtAAAAGFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABWNxwqAAAACHRSTlMAEDBQcJCw0BhqYgkAAAMkSURBVHjadZW9bxxFGIefeWcXUaRYwxmlQew5viMKIdkIYpSGnB0bWidOqGOcVPwX1FH6yB+koIqRcx3IxsqJBuSPeCskzndkJSiiuzOeBgq8HxRzu3u2xFajeeb323feed8ZxZnvwsRElePuXgSo00hmZ+wgfRaehZN3vXyYPYnQo6z24E1Il/V5QF19cQrWljj6eUK9t1w5D+jB6xE4/hWH3/4aXnrr6sqkB9RfSMH0Eu1Vw2CF8fvLALq0VV/47TWAf/649nZ/9xpIp1DWg3jNjn4L1ULbAH4O9WK6kqfhO9ybz0fhHJvRcNnDy01mD4GxIXQaJy1swu6l0R7OlWYJZ1kF4JPFetA2ccidfcCxVo3e0LT+fvIUNgI3BmWVNTYs21HsAjHqZggCoOb/jQAqvkAEpC1mWkPoelY4u3QXFgAOcP4iE4CZOATgwA3ix64HDJArVimNjv3jIez1uwCJIeBYAJcWwHhQAbJlAxAySeYA03EEcOvyn5jrTWsSAZGAagwAeOn48ar2LXwFGAFtXenAj/1tY2F1qKykIeA2KlBlawh9yIwDQQLw0dxFTK2oCx9SI6jgCOB37cePJK9M8SFFEC8E6Bv24nWTnz1whKCJAF88xtgvmgIIESYyA87D61Aryp0AiBDsxvR8tiJ+0TIBJBGCrzyIQ3qd7SiHLpCAo3w8wABbhett4CWIgAe6wTt+WfwBEIIo8KHCugrKjgLiCBwFVZiO93WvCOc+cAQ4KlMaCX5g55SQ54CMpZH2KklrpPUXgSQCxCNUgQxGengKYAAgSl4x0/umZM587oqgYpzUlKYPAE4irO27RuZL4Wc+wLZdCEGTjwtWbwAM4xO40MFp5Lv4Mi9gADE45yLmissGIHlKrlTBBnoRYMoydvPgjuFW31APkM/v2Lm4mR/AyTR68NMNdcl8emM49+x1rsyAhV4LuZefSi8s9pwC7u2tMgvJWpmQ1ABTHz7KabZertOc80F9kBxetBObv5TZUrzx9eiVu7Mxem9zYv6PoaGdb4F083vOwL911YbSXQ9PPwcKoLbgcdztHpx9Rv4DqhgE7ARJDqYAAAAASUVORK5CYII=","badminton":"iVBORw0KGgoAAAANSUhEUgAAADgAAAA4BAMAAABaqCYtAAAAGFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABWNxwqAAAACHRSTlMAEDBQcJCw0BhqYgkAAALfSURBVHjalZQ/bBNJFIe/nbURBcWCuUA5OAkFEtKCA5zQFRtBoF2CgBonBdJJFId07VXpIhCiIpCLrjoJk5gEKJJICQiqECAFfySbcC7ICdnOsaCQE/LuDMU663XsnHTTzJv55o3em3nvB/8xzPhi10/K2wqKywd2LMWhiNkJizRbwTQktoQ2CGmkZeOq2Dkb9Jdfd377rY2nAPy1nbEYRXPgq4fjWzF4CJh0Qcg20IbgA4BsDUhICFKALmX0e68ZmsALB6itXKJ8tfnaFPDEBibOhos4dMBfA4JXdktAhoRqL1DsaU1FWDDpgJ5yAaMZmhCsALUOANUM0+CngTEXYLHTiqdiw7wL/ooF1O4Pqdn5yNOw0U8tWOwH9Ggf4pQVQRP8LlAPbKC87oDRgClYdqDcAwTXs4D2IrgPnkiYcoHZoxagGtAm+AC1r0DtqQugo1SEpNIL4xdBjQ4CsBxBk9ykg//GgoV/JUDhD7mRZ6d6ngzzCO4PAVTGLhzM1T1lQCbMI9cHUL162jYviPoTLBtueaYLym8cwL992one1rSWEsw9dlHXfgGC4R8dQIUwpUuZYClpsXDMAnXrmEMDHvI/O1X6deWhC2pkTy8A/4TQFkkrn7QLowOgRradAaCaD+GEmfVLZ1V+XaLvbMsC8Gy4JABTFh7JatIufu5HT69nAdT0eBht3wCzXupEMLbf/jTzOguwOjIf/mMya/p/VTJy4d2V4Ib/M8Czux/rNTQAfRRKampQ5z5lAD097tULrEOC6erfxXm5sCSA6s35qJH6AY7eq5XsQn73oEVxPJIbkZAA4qLO64nuQUvNjDakKNEVzt1WxTjXyWquFBepnrBVjR9erh2nevtjk9RstHE3ixSHvWbtO7m9XtU73qqJTcIorA3riJ7brJrCaz3WgFF0ZW9rqMZaxVi8qBtFrw30wzlo44hQ98J/b6/xf6f2QvHPdtAAI7NvdY7/Pb4DSFECA99htkAAAAAASUVORK5CYII=","athletisme":"iVBORw0KGgoAAAANSUhEUgAAADgAAAA4BAMAAABaqCYtAAAAGFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABWNxwqAAAACHRSTlMAEDBQcJCw0BhqYgkAAAIwSURBVHja3ZQ9TxRRFIafO3MxUu2srB+JzbAEDJUDCjFWEBJt+ZBYi7h/ALWis/IHUMi6S2UjCZhYqWTVFlQsdQ0ytmxgrkphYHeuxcwsu5eMhXbeau48Ofec854P+Ntjmz+ssVClwptXB7cSahmsw8OaIAX2AF1p0AVEGlStF9n8ypJFbysgNKE91S0c9MZz4KuRiij0d54Ecf5w/1xY+hXD2PmFW/FdF7O7PoDQiaU9l7wkLj5RAPb93Kc42iGoLa9VAORdAKadwTgVOU6j9H7tLQC520CfRxDDG+iigli23hnkDHo1SuWMx7oPthf77ZvqhaofwTy1VeB0U48haCzF8qmwBDACwKPXACwnCn1eVCSvHmz7jEL1Y1MhBXD2CkBRsfUtv79gCD8OcOADXx5mjJJJF2Al0lAZJYvKP9yrg73NY/UcACAPkHljdILwjhrgmmNA22lp3TkDdrX150S7z4E4ykD/GIDhTR+s0QR6wMttpRXi+whidl5cHsvII5f1SpTkC8dD3rFdDiJoTQPvkjZ66rj0gC5bAHbBg8azJJ6wqACqvgXk7rnAxlG0jRJQW8KC3KxDqyFQK1MvgWB4EmB32W+bmfyeAtkxCehXHxTZVhiILIG8FJmJvL7utg9cfV66sF5RyMLOCWMaBdJlZyVtm0hHlwEafmeg2+ycAMmhAgj9/kWnFf588BhJJbnqwBx5WdxK32DWH9ixbfJfQGWQVqVPOUbBuvmH8xupgagPe1Q+PQAAAABJRU5ErkJggg==","natation":"iVBORw0KGgoAAAANSUhEUgAAADgAAAA4BAMAAABaqCYtAAAAGFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABWNxwqAAAACHRSTlMAEDBQcJCw0BhqYgkAAAIZSURBVHja7ZQ/T1pRGIefc8GENI0cEJoY0nivgE3aBathVknsXLFTk6ZB7NZJ0/QjOPgNLC5t0qWhY1NEdOpAjLDVoIXr0DYpXrimCb0myu1wESHB0c13OXnzvL9z3j/nHLi1mzJXvxv2mj2e0sceLC9fq3SvoNwvD1aKNBC9Ztu4CigvB8LgU+iXXp2pvPY4690DYNy2epXzEjCBaeDJqzdqD7w3A1TWAXeMoVmU1BVUUsD55vkuMEsCGJJdOC+h/Q62Ab+YAUTsEk7MADkdbEARAKgd6E4B9d1ONkL01qmkgXYGoLKxg7ABMHEDKCqQMwEajWpzYVhXgbLTBFvR+PMRAJ/Fz+PWSQwuso7SzlVjeYDonNrcKxzy15RsgQCh2U1nxPEFgGIWArNGAQSBpIaxVQaiS06SxWwnWVdw1Qd3HtnNs+gSHO2bo4TGahYw8kK8lU5Y41SDrzsQWZQY2zURTkix1s7XTqfnAIdBIN2Jv3BNvi+Z/34cPwaKXwBoHTz0ALQ3hHQSHUl490oEkrKdL6E8m4STT7oAv2ZXnYhAWoJd/IzQfHbVRBBNStr5AuBelX2lRFwTSx4Q4TH9LJKWGN9ORwkN/7ZAxJ+LNWgKCbauQWXTaYWxr/umNMSakdeJJCTAYQYguNIZZ92lftAt69f3kLxktMpOKfVMd+hTqlHoXuHFcdk4yiIGv0y/t2ne/k83af8BuI6rnLAKp68AAAAASUVORK5CYII="};
+var css="";for(var k in IC){css+=".gi-"+k+"{--m:url(data:image/png;base64,"+IC[k]+")}";}
+var sty=document.createElement("style");sty.textContent=css;document.head.appendChild(sty);
+var SPORTS={football:"Football",basket:"Basket",volley:"Volley",handball:"Handball",rugby:"Rugby",badminton:"Badminton",athletisme:"Athlétisme",natation:"Natation"};
+var DAYS={6:"Jeudi 6 mai",7:"Vendredi 7 mai",8:"Samedi 8 mai"};
+var DAYSHORT={6:"Jeu. 6",7:"Ven. 7",8:"Sam. 8"};
+/* Positions [lat, lng]. ok:1 = vérifiée, ok:0 = approximative (à ajuster avec #reglage) */
+var P={
+ perec:[46.33636,4.81055],guinot:[46.33636,4.81055],belver:[46.32160,4.84126],
+ piscine:[46.3203,4.8372],com:[46.3198,4.8386],pds:[46.3222,4.8398],
+ stex:[46.3135,4.8420],halle:[46.3185,4.8265],annexe:[46.3180,4.8250],neuf:[46.3095,4.8165],
+ cluny:[46.4325,4.6600],clunyrugby:[46.4318,4.6612]
+};
+var S={
+ perec:{n:"Stade Marie-José Pérec",a:"Avenue Sandrine Martinet, 71000 Mâcon",ok:1,dx:-0.00012},
+ guinot:{n:"Stade Michel Guinot",a:"Avenue Sandrine Martinet, 71000 Mâcon",ok:1,dx:0.00012},
+ belver:{n:"Complexe Jean Belver",a:"Allée Jean Bouin, 71000 Mâcon",ok:1},
+ piscine:{n:"Centre aquatique",a:"1 rue Pierre de Coubertin, 71000 Mâcon"},
+ com:{n:"Centre omnisports",a:"Rue Pierre de Coubertin, 71000 Mâcon"},
+ pds:{n:"Palais des sports",a:"Allée Jean Bouin, 71000 Mâcon"},
+ stex:{n:"COSEC Saint-Exupéry",a:"604 rue Saint-Exupéry, 71000 Mâcon"},
+ halle:{n:"Halle sportive de Champlevert",a:"Rue Léo Lagrange, 71000 Mâcon"},
+ annexe:{n:"Annexe Champlevert",a:"Rue Léo Lagrange, 71000 Mâcon"},
+ neuf:{n:"COSEC des 9 Clés",a:"Rue Claude Bernard, 71000 Mâcon"},
+ cluny:{n:"COSEC de Cluny",a:"Complexe de la Grangelot, 71250 Cluny"},
+ clunyrugby:{n:"Stade de rugby de Cluny",a:"Complexe de la Grangelot, 71250 Cluny"}
+};
+/* [site, sport, public (M, F ou MF), jour, phase, horaire] */
+var E=[
+ ["perec","athletisme","MF",6,"Épreuves","13h00–15h30"],
+ ["piscine","natation","MF",6,"Épreuves","17h00–20h00"],
+ ["belver","football","M",7,"Poules","9h00–16h20"],
+ ["belver","football","F",7,"Poules","9h00–15h40"],
+ ["belver","football","F",7,"Demi-finales","17h30–18h30"],
+ ["com","basket","F",7,"Poules","9h00–18h00"],
+ ["com","basket","F",7,"Demi-finales","18h30–19h15"],
+ ["com","volley","F",7,"Poules","9h00–17h15"],
+ ["pds","volley","M",7,"Poules","9h00–18h00"],
+ ["stex","basket","M",7,"Poules","9h00–17h20"],
+ ["stex","basket","M",7,"Demi-finales","17h30–19h30"],
+ ["halle","handball","MF",7,"Poules","9h00–18h00"],
+ ["halle","handball","MF",7,"Demi-finales","18h00–19h30"],
+ ["annexe","rugby","M",7,"Poules","9h00–18h00"],
+ ["neuf","basket","M",7,"Poules","9h00–10h40"],
+ ["neuf","badminton","MF",7,"Tournoi","à partir de 10h40"],
+ ["guinot","football","M",8,"Demi-finales","9h00–11h00"],
+ ["guinot","football","F",8,"Finale","11h00–12h00"],
+ ["guinot","football","M",8,"Finale","12h00–14h00"],
+ ["cluny","volley","M",8,"Demi-finales","8h00–9h30"],
+ ["cluny","volley","F",8,"Demi-finales","9h30–10h15"],
+ ["cluny","volley","M",8,"Finales","10h15–13h00"],
+ ["cluny","volley","F",8,"Finales","13h00–14h00"],
+ ["cluny","handball","MF",8,"Finale","14h00–16h00"],
+ ["cluny","basket","F",8,"Finales","16h00–18h00"],
+ ["cluny","basket","M",8,"Finales","18h00–20h00"],
+ ["clunyrugby","rugby","M",8,"Demi-finales","9h30–11h30"],
+ ["clunyrugby","rugby","M",8,"Finale","13h30–15h30"]
+];
+var st={day:0,sport:"",g:""};
+function gi(sport,g){return "<span class='gi gi-"+sport+(g==="F"?" f":"")+"'></span>";}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var map=L.map("guai-map",{scrollWheelZoom:false,zoomControl:true});
+var DPR=(window.devicePixelRatio||1)>1?2:1;
+var TP=[
+ {u:"https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",sub:["a","b","c","d"],r2:1,a:"© <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> © <a href='https://carto.com/attributions'>CARTO</a>"},
+ {u:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",sub:[""],a:"© <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a>"},
+ {u:"https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png",sub:["a","b","c"],a:"© <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> France"}
+];
+/* Tuiles dessinées dans des canvas : insensibles au CSS des thèmes et aux extensions de chargement différé des images */
+var CanvasTiles=L.GridLayer.extend({
+  initialize:function(p,o){L.GridLayer.prototype.initialize.call(this,o);this._p=p;},
+  createTile:function(co,done){
+    var p=this._p,sz=this.getTileSize(),k=p.r2?DPR:1,c=document.createElement("canvas");
+    c.width=sz.x*k;c.height=sz.y*k;
+    var s=p.sub[Math.abs(co.x+co.y)%p.sub.length];
+    var u=p.u.replace("{s}",s).replace("{z}",co.z).replace("{x}",co.x).replace("{y}",co.y).replace("{r}",p.r2&&DPR>1?"@2x":"");
+    var im=new Image();
+    try{im.referrerPolicy="origin";}catch(e){}
+    im.onload=function(){try{c.getContext("2d").drawImage(im,0,0,c.width,c.height);}catch(e){}done(null,c);};
+    im.onerror=function(){done(new Error("tile"),c);};
+    im.src=u;return c;
+  }
+});
+var ti=-1,tl=null,errs=0;
+function useTiles(i){
+  if(tl){map.removeLayer(tl);}
+  if(i>=TP.length){
+    var n=document.createElement("div");n.style.cssText="position:absolute;z-index:500;left:50%;top:14px;transform:translateX(-50%);background:#fff;padding:6px 12px;border-radius:8px;font-size:13px;box-shadow:0 1px 6px rgba(0,0,0,.25)";
+    n.textContent="Fond de carte indisponible : le navigateur n’a pas pu charger les images de la carte.";document.getElementById("guai-map").appendChild(n);return;
+  }
+  ti=i;errs=0;var p=TP[i];
+  tl=new CanvasTiles(p,{tileSize:256,maxZoom:19,attribution:p.a}).addTo(map);
+  tl.on("tileload",function(){errs=0;});
+  tl.on("tileerror",function(){errs++;if(errs>=4&&ti===i){useTiles(i+1);}});
+}
+useTiles(0);
+setTimeout(function(){map.invalidateSize();},400);
+window.addEventListener("load",function(){map.invalidateSize();});
+map.on("click",function(){map.scrollWheelZoom.enable();});
+map.on("mouseout",function(){map.scrollWheelZoom.disable();});
+var layer=L.layerGroup().addTo(map);
+function pos(id){var p=P[id],dx=(S[id].dx||0);return [p[0],p[1]+dx];}
+function pass(e,g){
+  if(st.day&&e[3]!==st.day)return false;
+  if(st.sport&&e[1]!==st.sport)return false;
+  var gg=g||st.g; if(gg&&e[2].indexOf(gg)<0)return false;
+  return true;
+}
+function popup(id,sport,g){
+  var s=S[id],rows=E.filter(function(e){return e[0]===id&&e[1]===sport&&pass(e,g);});
+  rows.sort(function(a,b){return a[3]-b[3]||parseInt(a[5],10)-parseInt(b[5],10);});
+  var h="<div class='guai-pop'><h4>"+esc(s.n)+"</h4><div class='ad'>"+esc(s.a)+"</div>";
+  h+="<div class='sp "+(g==="M"?"m":"f")+"'>"+SPORTS[sport]+" "+(g==="M"?"masculin":"féminin")+"</div><ul>";
+  var last=0;
+  rows.forEach(function(e){h+="<li><b>"+DAYSHORT[e[3]]+" mai</b> · "+esc(e[4])+" · "+esc(e[5])+(e[2]==="MF"?" <i>(mixte)</i>":"")+"</li>";});
+  var p=pos(id);
+  h+="</ul><a target='_blank' rel='noopener' href='https://www.google.com/maps/dir/?api=1&destination="+p[0]+","+p[1]+"'>Itinéraire →</a></div>";
+  return h;
+}
+function render(){
+  layer.clearLayers();
+  var bySite={},sites=0,total=0,pts=[];
+  E.forEach(function(e){
+    if(!pass(e))return;
+    total++;
+    ["M","F"].forEach(function(g){
+      if(e[2].indexOf(g)<0||(st.g&&st.g!==g))return;
+      var k=e[0],m=bySite[k]=bySite[k]||{};
+      m[e[1]+"|"+g]=[e[1],g];
+    });
+  });
+  Object.keys(bySite).forEach(function(id){
+    var list=Object.keys(bySite[id]).map(function(k){return bySite[id][k];});
+    list.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:(a[1]==="M"?-1:1);});
+    var n=list.length,perRow=4,rows=Math.ceil(n/perRow);
+    sites++;pts.push(pos(id));
+    list.forEach(function(it,i){
+      var r=Math.floor(i/perRow),inRow=Math.min(perRow,n-r*perRow),c=i%perRow;
+      var dx=(c-(inRow-1)/2)*43,dy=(r-(rows-1)/2)*43;
+      var icon=L.divIcon({className:"guai-pin",html:"<div class='gp'>"+gi(it[0],it[1])+"</div>",iconSize:[40,40],iconAnchor:[20-dx,20-dy],popupAnchor:[dx,dy-24]});
+      L.marker(pos(id),{icon:icon,title:S[id].n+" – "+SPORTS[it[0]]}).bindPopup(popup(id,it[0],it[1]),{maxWidth:300}).addTo(layer);
+    });
+  });
+  document.getElementById("g-count").textContent=sites+" lieu"+(sites>1?"x":"")+" · "+total+" créneau"+(total>1?"x":"")+" affiché"+(total>1?"s":"");
+  if(pts.length){map.fitBounds(L.latLngBounds(pts),{padding:[70,70],maxZoom:16});}
+}
+function chips(id,items,key,cls){
+  var box=document.getElementById(id);box.innerHTML="";
+  items.forEach(function(it){
+    var b=document.createElement("button");b.type="button";b.className="guai-chip"+(it.cls?" "+it.cls:"");
+    b.innerHTML=(it.html||"")+esc(it.label);
+    b.onclick=function(){st[key]=it.v;sync();render();};
+    b.setAttribute("data-v",it.v);box.appendChild(b);
+  });
+}
+function sync(){
+  [["g-day","day"],["g-sport","sport"],["g-gen","g"]].forEach(function(p){
+    var bs=document.getElementById(p[0]).children;
+    for(var i=0;i<bs.length;i++){var v=bs[i].getAttribute("data-v");bs[i].classList.toggle("on",String(st[p[1]])===v);}
+  });
+}
+chips("g-day",[{label:"Tous",v:0}].concat([6,7,8].map(function(d){return {label:DAYS[d],v:d};})),"day");
+chips("g-sport",[{label:"Tous",v:""}].concat(Object.keys(SPORTS).map(function(k){return {label:SPORTS[k],v:k,html:gi(k,"M")};})),"sport");
+chips("g-gen",[{label:"Tous",v:""},{label:"Masculin",v:"M",html:"<span class='guai-dot' style='background:#04205a'></span>"},{label:"Féminin",v:"F",cls:"f",html:"<span class='guai-dot' style='background:#e8106e'></span>"}],"g");
+document.getElementById("g-reset").onclick=function(){st={day:0,sport:"",g:""};sync();render();};
+document.getElementById("g-mac").onclick=function(){map.setView([46.3205,4.835],13);};
+document.getElementById("g-clu").onclick=function(){map.setView([46.4322,4.6605],16);};
+sync();render();
+/* Mode réglage : ajoutez #reglage à l'adresse de la page */
+if(location.hash==="#reglage"){
+  document.getElementById("guai-edit").style.display="block";
+  var out=document.getElementById("g-out");
+  var dump=function(){out.value=Object.keys(P).map(function(k){return k+":["+P[k][0].toFixed(5)+","+P[k][1].toFixed(5)+"]";}).join(",\n");};
+  Object.keys(P).forEach(function(id){
+    var m=L.marker(pos(id),{draggable:true,opacity:.9,icon:L.divIcon({className:"",html:"<div style='width:14px;height:14px;border-radius:50%;background:#111;border:2px solid "+(S[id].ok?"#2e9e5b":"#f39c12")+"'></div>",iconSize:[14,14],iconAnchor:[7,7]})}).addTo(map);
+    m.bindTooltip(S[id].n,{permanent:true,direction:"right",offset:[8,0]});
+    m.on("dragend",function(){var ll=m.getLatLng();P[id]=[ll.lat,ll.lng-(S[id].dx||0)];dump();render();});
+  });
+  dump();
+}
+})();
+</script>
